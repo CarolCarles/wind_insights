@@ -416,7 +416,7 @@ export default function DashboardPage() {
 
       {/* ───────── HOME (sem dados) ───────── */}
       {!hasData && (
-        <main className="mx-auto grid w-full max-w-screen-2xl grid-cols-1 items-start gap-6 px-4 py-6 sm:px-6 lg:grid-cols-2">
+        <main className="mx-auto grid w-full max-w-screen-2xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-2">
           <Inicio>
             <CSVReader
               key={readerKey}
@@ -438,10 +438,6 @@ export default function DashboardPage() {
                   <div className="w-full">
                     <ProgressBar />
                   </div>
-
-                  <span className="text-center text-sm italic text-brand">
-                    * O tempo de execução do sistema varia de acordo com a quantidade de dados, aguarde um momento após selecionar o arquivo e alterar os filtros
-                  </span>
                 </>
               )}
             </CSVReader>
