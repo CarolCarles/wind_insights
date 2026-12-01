@@ -64,14 +64,7 @@ function AnaliseGoodSpeed({ data, limiteVelocidade = 4 }) {
   }, [data, limiteVelocidade]);
 
   return (
-    <Card className="h-full">
-      {/* <p className="mb-3 text-[15px] text-center font-medium text-slate-800">
-        <span className="text-brand">
-          Tempo total com velocidade maior que {limiteVelocidade} m/s =
-        </span>{" "}
-        <b className="text-brand">{totalTime}</b>
-      </p> */}
-
+    <Card className="flex flex-1 flex-col" bodyClassName="flex flex-1 flex-col p-4">
       {chartOptions ? (
         <HighchartsReact highcharts={Highcharts} options={chartOptions} />
       ) : (

@@ -5,6 +5,8 @@ import React from "react";
 //   (atributo "inert", suportado pelo React 19) e uma camada transparente
 //   bloqueia cliques.
 // - Com disabled = false: renderiza o conteúdo normalmente.
+// O contêiner é flex em coluna para o conteúdo poder esticar até a altura
+// da linha do grid (colunas da home com a mesma altura).
 export default function DisabledOverlay({
   disabled = false,
   title,
@@ -12,11 +14,11 @@ export default function DisabledOverlay({
   children,
 }) {
   return (
-    <div className={`relative ${className}`}>
+    <div className={`relative flex flex-col ${className}`}>
       <div
         inert={disabled}
         aria-disabled={disabled || undefined}
-        className={`transition-opacity ${
+        className={`flex flex-1 flex-col transition-opacity ${
           disabled ? "select-none opacity-50" : "opacity-100"
         }`}
       >

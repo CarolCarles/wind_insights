@@ -183,7 +183,12 @@ export default function ColumnMapper({
       disabled={disabled}
       title="Carregue um arquivo para habilitar o mapeamento"
     >
-      <Card title="Mapeamento de Dados" bodyClassName="p-5">
+      <Card
+        title="Mapeamento de Dados"
+        centerTitle
+        className="flex flex-1 flex-col"
+        bodyClassName="flex flex-1 flex-col p-5"
+      >
         {/* ── Checkbox ── */}
         <div className="mb-5 flex items-center gap-3 rounded-lg border-[1.5px] border-brand-border bg-brand-soft px-3.5 py-2.5">
           <input
@@ -275,7 +280,7 @@ export default function ColumnMapper({
           </div>
         </div>
 
-        <div className="mt-5 flex justify-center">
+        <div className="mt-auto flex justify-center pt-5">
           <Button
             size="lg"
             className="w-full sm:w-64"

@@ -13,16 +13,23 @@ export default function Card({
   action,
   className = "",
   bodyClassName = "p-4",
+  centerTitle = false,
   children,
 }) {
   const hasHeader = Boolean(title || icon || action);
+  const headerClasses = centerTitle
+    ? "flex items-center justify-center gap-3 px-4 pt-4"
+    : "flex items-center justify-between gap-3 px-4 pt-3";
+  const titleClasses = centerTitle
+    ? "text-center text-lg font-bold text-slate-700"
+    : "text-sm font-semibold text-slate-700";
 
   return (
     <section
       className={`min-w-0 rounded-lg border border-line bg-white shadow-sm ${className}`}
     >
       {hasHeader && (
-        <header className="flex items-center justify-between gap-3 px-4 pt-3">
+        <header className={headerClasses}>
           <div className="flex items-center gap-2.5">
             {icon && (
               <span
@@ -34,7 +41,7 @@ export default function Card({
               </span>
             )}
             {title && (
-              <h2 className="text-sm font-semibold text-slate-700">{title}</h2>
+              <h2 className={titleClasses}>{title}</h2>
             )}
           </div>
           {action && <div className="flex items-center gap-2">{action}</div>}
